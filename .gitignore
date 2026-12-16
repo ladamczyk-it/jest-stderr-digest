@@ -1,0 +1,25 @@
+# dependencies
+**/node_modules
+
+# coverage
+**/coverage
+
+# build
+**/bin
+**/lib
+
+# logs
+npm-debug.log*
+
+# packed tarballs
+*.tgz
+
+# env
+.env.local
+.npmrc
+
+.claude/*
+!.claude/settings.json
+plans/*
+# jest reporter artifacts
+.jest

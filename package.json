@@ -1,0 +1,94 @@
+{
+  "name": "@ladamczyk/jest-stderr-digest",
+  "version": "1.0.0",
+  "description": "Jest reporter that makes test stderr AI-readable: turns noisy warnings into a ranked, de-duplicated JSON digest with full first occurrences, counts, and emitting files.",
+  "keywords": [
+    "ai",
+    "coding-agent",
+    "console",
+    "jest",
+    "jest-reporter",
+    "noise",
+    "reporter",
+    "stderr",
+    "testing"
+  ],
+  "homepage": "https://github.com/ladamczyk-it/jest-stderr-digest#readme",
+  "bugs": {
+    "url": "https://github.com/ladamczyk-it/jest-stderr-digest/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/ladamczyk-it/jest-stderr-digest.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Łukasz Adamczyk",
+    "url": "https://adamczyk.ovh/"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./lib/esm/index.d.ts",
+        "default": "./lib/esm/index.js"
+      },
+      "require": {
+        "types": "./lib/cjs/index.d.ts",
+        "default": "./lib/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./lib/cjs/index.js",
+  "module": "./lib/esm/index.js",
+  "types": "./lib/esm/index.d.ts",
+  "files": [
+    "lib"
+  ],
+  "scripts": {
+    "build": "rimraf ./lib && tsc -p tsconfig.build.json && tsc -p tsconfig.cjs.json && node -e \"import('node:fs').then((fs) => fs.writeFileSync('./lib/cjs/package.json', '{\\\"type\\\":\\\"commonjs\\\"}\\n'))\"",
+    "husky:pre-push": "run-s qoq:check test build",
+    "prepare": "husky",
+    "pretest": "npm run build",
+    "publish:full": "run-s husky:pre-push publish:release",
+    "publish:release": "npx --package semantic-release --package @semantic-release/changelog --package @semantic-release/git -y semantic-release",
+    "publish:release:dry": "npm run publish:release -- --dry-run",
+    "qoq:check": "qoq --check",
+    "qoq:fix": "qoq --fix",
+    "sort:packages:json": "npx -y sort-package-json 'package.json'",
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest --watchAll=false",
+    "test:coverage": "npm run test -- --coverage"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@jest/globals": "30.5.2",
+    "@jest/reporters": "30.5.2",
+    "@ladamczyk/qoq-cli": "7.8.1",
+    "@ladamczyk/qoq-eslint-v9-ts": "7.8.1",
+    "@ladamczyk/qoq-eslint-v9-ts-jest": "7.8.1",
+    "@ladamczyk/qoq-jscpd": "7.8.1",
+    "@ladamczyk/qoq-knip": "7.8.1",
+    "@ladamczyk/qoq-prettier-with-json-sort": "7.8.1",
+    "@types/jest": "30.0.0",
+    "@types/node": "^22",
+    "dotenv": "18.0.10",
+    "husky": "9.1.7",
+    "jest": "30.5.2",
+    "npm-run-all2": "9.1.0",
+    "rimraf": "6.1.4",
+    "ts-jest": "29.4.15",
+    "typescript": "6.0.3"
+  },
+  "peerDependencies": {
+    "jest": "^29 || ^30"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0",
+    "npm": ">= 10"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
