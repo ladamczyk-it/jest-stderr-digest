@@ -1,8 +1,14 @@
 # jest-stderr-digest
 
-[![npm](https://img.shields.io/npm/v/@ladamczyk/jest-stderr-digest)](https://www.npmjs.com/package/@ladamczyk/jest-stderr-digest)
-[![CI](https://github.com/ladamczyk-it/jest-stderr-digest/actions/workflows/main.yml/badge.svg)](https://github.com/ladamczyk-it/jest-stderr-digest/actions/workflows/main.yml)
-[![license](https://img.shields.io/npm/l/@ladamczyk/jest-stderr-digest)](./LICENSE)
+![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/ladamczyk-it/jest-stderr-digest/main.yml?logo=github&style=for-the-badge)
+![NPM Downloads](https://img.shields.io/npm/dm/%40ladamczyk%2Fjest-stderr-digest?logo=npm&style=for-the-badge)
+
+![NPM Version](https://img.shields.io/npm/v/%40ladamczyk%2Fjest-stderr-digest?label=NPM%20version)
+![NPM Unpacked Size](https://img.shields.io/npm/unpacked-size/%40ladamczyk%2Fjest-stderr-digest?label=Size)
+![NPM License](https://img.shields.io/npm/l/%40ladamczyk%2Fjest-stderr-digest?label=License&color=blue)
+
+[![Homepage](https://img.shields.io/github/package-json/homepage/ladamczyk-it/jest-stderr-digest?label=Homepage&color=orange&style=plastic)](https://github.com/ladamczyk-it/jest-stderr-digest#readme)
+[![Author](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fladamczyk-it%2Fjest-stderr-digest%2Frefs%2Fheads%2Fmain%2Fpackage.json&query=%24.author.name&label=Author&color=orange&style=plastic)](https://adamczyk.ovh/)
 
 A zero-stdout [Jest](https://jestjs.io) reporter that makes test `stderr` AI-readable — compressing noisy, repetitive warnings into one ranked, de-duplicated JSON digest for coding agents and CI.
 
@@ -139,10 +145,6 @@ jq -r '.entries[:5][] | "\(.count)× \(.files | join(", "))\n  \(.message | spli
 - It does **not** capture direct `process.stderr.write(...)` calls (including loggers that bypass `console`, such as raw stream writers) or `console.trace` (which Jest's `BufferedConsole` buffers as `'log'` and `CustomConsole` writes straight to stderr).
 - Under `--silent`, Jest replaces the console with `NullConsole`, so `testResult.console` is empty and no entries are captured.
 - Entries without a test path are listed under `"unknown"`.
-
-## Author
-
-**Łukasz Adamczyk**: [adamczyk.ovh](https://adamczyk.ovh/)
 
 ## License
 
